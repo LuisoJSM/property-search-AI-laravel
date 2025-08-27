@@ -13,6 +13,22 @@ return new class extends Migration
     {
         Schema::create('properties', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->text('description');
+            $table->enum('type', ['flat', 'apartament', 'penthouse', 'studio', 'house']);
+            $table->enum('operation', ['rent', 'sale']);
+            $table->decimal('price', 10, 2);
+            $table->integer('bedrooms');
+            $table->integer('bathrooms');
+            $table->integer('surface');
+            $table->string('city');
+            $table->string('neighborhood')->nullable();
+            $table->string('address');
+            $table->boolean('garage')->default(false);
+            $table->boolean('elevator')->default(false);
+            $table->boolean('terrace')->default(false);
+            $table->boolean('furnished')->default(false);
+            $table->year('year_built')->nullable();
             $table->timestamps();
         });
     }
